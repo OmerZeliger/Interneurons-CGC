@@ -1,0 +1,2 @@
+boothID,comport,reward_duration(s),debounce(ms),device,channels,samplerate,filterfile,amplification,inverted
+booth5,COM3,.090,1000,Lynx E44,[1 2],192e3,booth5-240528-filter-192kHz,10/11,false

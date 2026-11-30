@@ -1,0 +1,29 @@
+function plotPairedScatter(a,b,colorA,colorB,lineColor,numInSeries)
+%% 
+if nargin < 6 || isempty(numInSeries)
+    numInSeries = 1;
+end
+if nargin < 5 || isempty(lineColor)
+    lineColor = [.5 .5 .5];
+end
+a = reshape(a,[],1);
+b = reshape(b,[],1);
+
+scatterAmountA = numInSeries-.2+(rand(size(a))-0.5).*.2;
+scatterAmountB = numInSeries+.2+(rand(size(b))-0.5).*.2;
+
+hold on;
+bar(numInSeries-.2,mean(a),'FaceColor',colorA,'FaceAlpha',0.3,'BarWidth',.3,'LineStyle','none');
+errorbar(numInSeries-.2,mean(a),std(a)/sqrt(length(a)),'Color',colorA,'LineWidth',2);
+bar(numInSeries+.2,mean(b),'FaceColor',colorB,'FaceAlpha',0.3,'BarWidth',.3,'LineStyle','none');
+errorbar(numInSeries+.2,mean(b),std(b)/sqrt(length(b)),'Color',colorB,'LineWidth',2);
+
+plot([scatterAmountA scatterAmountB]',[a b]','Color',lineColor);
+scatter(scatterAmountA,a,50,colorA,'filled','o','MarkerEdgeColor',lineColor);
+scatter(scatterAmountB,b,50,colorB,'filled','o','MarkerEdgeColor',lineColor);
+
+errorbar(numInSeries-.2,mean(a),std(a)/sqrt(length(a)),'Color',lineColor,'LineWidth',3);
+errorbar(numInSeries+.2,mean(b),std(b)/sqrt(length(b)),'Color',lineColor,'LineWidth',3);
+errorbar(numInSeries-.2,mean(a),std(a)/sqrt(length(a)),'Color',colorA,'LineWidth',2);
+errorbar(numInSeries+.2,mean(b),std(b)/sqrt(length(b)),'Color',colorB,'LineWidth',2);
+hold off;
