@@ -4,9 +4,9 @@ Code for Complementary control of contrast adaptation by somatostatin- and parva
 This code requires MATLAB 2024a or later to run.
 
 Full data available at: DOI: 10.5061/dryad.4mw6m90tk
-Place data.zip in Behavior
-Place _data.zip in LFP and CSD
-Place _full_data.zip and _results.zip in LN fitting
+- Place data.zip in Behavior
+- - Place _data.zip in LFP and CSD
+  - - Place _full_data.zip and _results.zip in LN fitting
 
 CGC-gonogo:
  - code for running the GO/NO-GO task (requires psychtoolbox)
